@@ -28,7 +28,7 @@ export default function Hero() {
     <section id="inicio" className="grano relative overflow-hidden">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-4 px-4 pb-14 pt-8 md:grid-cols-[1.1fr_1fr] md:px-8 md:pb-20 md:pt-14">
         <div>
-          <h1 className="sello font-rotulo text-[18.5vw] leading-[0.85] text-mostaza [filter:url(#gastado)] [text-shadow:6px_6px_0_var(--color-aji)] md:text-[9.5rem]">
+          <h1 className="sello gastado font-rotulo text-[18.5vw] leading-[0.85] text-mostaza [text-shadow:6px_6px_0_var(--color-aji)] md:text-[9.5rem]">
             HAMBRE
           </h1>
           <p className="mt-5 inline-block -rotate-2 bg-aji px-4 pb-1 pt-2 brocha text-[2.1rem] text-asfalto md:text-[2.6rem]">Arepas rellenas</p>

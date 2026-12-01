@@ -5,6 +5,7 @@
   --color-carbon: #231a14;    /* superficies sobre negro */
   --color-mostaza: #f5c21b;   /* amarillo de las letras del menú */
   --color-aji: #d8281a;       /* rojo de las pinceladas */
+  --color-aji-fondo: #ee3322; /* rojo para fondos con texto oscuro pequeño (AA 4.5:1) */
   --color-hueso: #f3ebdd;     /* texto claro */
   --color-humo: #b9ab98;      /* texto secundario sobre negro */
   --color-comanda: #f7f1e4;   /* papel de la comanda */
@@ -13,6 +14,14 @@
   --font-brocha: "Bangers", "Impact", sans-serif;
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@font-face {
+  font-family: "Bowlby One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bowlby-one-latin-400-v5.woff2") format("woff2");
 }
 
 @layer base {
@@ -32,7 +41,8 @@
 
 /* Grano de pared / tablero */
 .grano {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("/grano-v1.png");
+  background-repeat: repeat;
 }
 
 /* Letra de brocha como el tablero: cursiva, con sombra roja dura */
@@ -61,11 +71,47 @@
 
 /* Golpe de entrada del rótulo (una sola vez) */
 @keyframes sello {
-  0% { transform: scale(1.35) rotate(-4deg); opacity: 0; }
+  0% { transform: scale(1.35) rotate(-4deg); }
   60% { transform: scale(.96) rotate(-1deg); opacity: 1; }
   100% { transform: scale(1) rotate(-2deg); opacity: 1; }
 }
-.sello { animation: sello .55s cubic-bezier(.2,.9,.3,1.3) both; }
+/* Espera a que termine el splash: detrás de él nadie lo vería */
+.sello { transform: rotate(-2deg); }
+html[data-ready="1"] .sello,
+html[data-splash="off"] .sello { animation: sello .55s cubic-bezier(.2,.9,.3,1.3) both; }
+
+/* Pintura gastada: los agujeros son una capa encima, del color del fondo.
+   (Una máscara sobre el h1 retrasaba el LCP; esto pinta igual y no está en su camino.)
+   El padding deja entrar la sombra y se compensa con margen. */
+.gastado {
+  position: relative;
+  padding: .12em;
+  margin: -.12em;
+}
+.gastado::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/textura-gastado-v2.png") 0 0 / 128px 128px;
+  pointer-events: none;
+}
+
+/* Splash */
+html[data-splash="off"] #splash { display: none; }
+/* Respaldo si el JavaScript nunca llega */
+#splash { animation: splash-fallo 0s linear 8s forwards; }
+@keyframes splash-fallo { to { visibility: hidden; } }
+.persiana {
+  background: repeating-linear-gradient(to bottom, #3b3029 0 3px, #17110d 3px 5px);
+  border-bottom: 3px solid var(--color-aji);
+}
+
+/* Humo en pausa fuera de pantalla y detrás del splash */
+[data-pausa] .humo,
+html:not([data-ready="1"]):not([data-splash="off"]) main .humo { animation-play-state: paused; }
+
+/* Secciones bajo el pliegue: no se calculan hasta acercarse */
+.diferida { content-visibility: auto; contain-intrinsic-size: auto var(--alto, 600px); }
 
 .sin-barra { scrollbar-width: none; }
 .sin-barra::-webkit-scrollbar { display: none; }
@@ -73,6 +119,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .humo, .sello { animation: none !important; }
+  .sello { transform: none; }
   .humo { stroke-dasharray: none; }
 }
 

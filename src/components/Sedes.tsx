@@ -3,7 +3,7 @@ import { brand, credit, sedes } from "@/lib/config";
 export default function Sedes() {
   return (
     <>
-      <section id="sedes" aria-labelledby="sedes-t" className="bg-mostaza text-asfalto">
+      <section id="sedes" aria-labelledby="sedes-t" className="diferida bg-mostaza text-asfalto [--alto:900px] md:[--alto:520px]">
         <div className="mx-auto max-w-6xl px-4 py-14 md:px-8 md:py-20">
           <h2 id="sedes-t" className="font-rotulo text-[2.8rem] leading-[0.95] md:text-[4.2rem]">
             Hay una cerquita
@@ -39,7 +39,7 @@ export default function Sedes() {
           </ul>
         </div>
       </section>
-      <footer className="grano bg-asfalto">
+      <footer className="diferida grano bg-asfalto [--alto:260px] md:[--alto:200px]">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-4 py-12 md:flex-row md:items-end md:px-8">
           <div>
             <p className="font-rotulo text-5xl text-mostaza sombra-aji">HAMBRE</p>

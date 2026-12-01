@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/bowlby-one";
-import "@fontsource/bangers";
-import "@fontsource/barlow/400.css";
-import "@fontsource/barlow/500.css";
-import "@fontsource/barlow-condensed/500.css";
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource/barlow-condensed/700.css";
+// Bowlby One se declara en globals.css (URL fija para poder precargarla)
+import "@fontsource/bangers/latin-400.css";
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow/latin-500.css";
+import "@fontsource/barlow-condensed/latin-500.css";
+import "@fontsource/barlow-condensed/latin-600.css";
+import "@fontsource/barlow-condensed/latin-700.css";
 import "./globals.css";
 import { brand } from "@/lib/config";
 
@@ -21,20 +21,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#17110d", width: "device-width", initialScale: 1 };
 
+// Corre antes de pintar: apaga el splash si ya se vio en la sesión o si se pidió menos movimiento
+const splashScript = `(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("hambre:splash"))d.dataset.splash="off"}catch(e){}})(document.documentElement)`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CO">
-      <body>
-        {/* Filtro de pintura gastada para el rótulo */}
-        <svg width="0" height="0" className="absolute" aria-hidden="true">
-          <filter id="gastado">
-            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="ruido" />
-            <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -9.4" result="huecos" />
-            <feComposite in="SourceGraphic" in2="huecos" operator="out" />
-          </filter>
-        </svg>
-        {children}
-      </body>
+    <html lang="es-CO" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/bowlby-one-latin-400-v5.woff2" crossOrigin="anonymous" />
+        <noscript>
+          <style>{"#splash{display:none}"}</style>
+        </noscript>
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
