@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-asfalto: #17110d;   /* negro cálido del tablero */
+  --color-carbon: #231a14;    /* superficies sobre negro */
+  --color-mostaza: #f5c21b;   /* amarillo de las letras del menú */
+  --color-aji: #d8281a;       /* rojo de las pinceladas */
+  --color-hueso: #f3ebdd;     /* texto claro */
+  --color-humo: #b9ab98;      /* texto secundario sobre negro */
+  --color-comanda: #f7f1e4;   /* papel de la comanda */
+
+  --font-rotulo: "Bowlby One", "Arial Black", sans-serif;
+  --font-brocha: "Bangers", "Impact", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--color-asfalto);
+    color: var(--color-hueso);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-mostaza); color: var(--color-asfalto); }
+  :focus-visible { outline: 3px solid var(--color-mostaza); outline-offset: 3px; border-radius: 4px; }
+  button { cursor: pointer; }
+}
+
+/* Grano de pared / tablero */
+.grano {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Letra de brocha como el tablero: cursiva, con sombra roja dura */
+.brocha {
+  font-family: var(--font-brocha);
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  line-height: 0.95;
+}
+.sombra-aji { text-shadow: 3px 3px 0 var(--color-aji); }
+
+/* Pincelada roja detrás de un texto o debajo de un precio */
+.pincelada {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12C30 6 60 4 100 6s70 2 96 0c-6 4-4 6 2 8-40 4-90 2-130 4-24 1-46 0-66-2 6-2 4-3 0-4Z' fill='%23d8281a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 0.42em;
+  background-position: 0 100%;
+  padding-bottom: 0.18em;
+}
+
+.puntos-mostaza { flex: 1; min-width: 1rem; border-bottom: 3px dotted var(--color-aji); transform: translateY(-0.3em); }
+
+/* Humo de la arepa caliente */
+.humo { stroke-dasharray: .55 .45; animation: humo 2.6s linear infinite; }
+@keyframes humo { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+
+/* Golpe de entrada del rótulo (una sola vez) */
+@keyframes sello {
+  0% { transform: scale(1.35) rotate(-4deg); opacity: 0; }
+  60% { transform: scale(.96) rotate(-1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+}
+.sello { animation: sello .55s cubic-bezier(.2,.9,.3,1.3) both; }
+
+.sin-barra { scrollbar-width: none; }
+.sin-barra::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .humo, .sello { animation: none !important; }
+  .humo { stroke-dasharray: none; }
+}
+
+/* Barra del hambrómetro */
+.hambre-range { -webkit-appearance: none; appearance: none; height: 14px; border-radius: 999px; background: var(--color-asfalto); cursor: pointer; }
+.hambre-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--color-mostaza); border: 4px solid var(--color-asfalto); box-shadow: 3px 3px 0 var(--color-asfalto);
+}
+.hambre-range::-moz-range-thumb {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--color-mostaza); border: 4px solid var(--color-asfalto);
+}
+.hambre-range:focus-visible { outline-color: var(--color-asfalto); }
+
+/* Borde rasgado de la comanda */
+.rasgado { -webkit-mask: radial-gradient(circle 7px at 50% 0, transparent 98%, #000) 0 0 / 18px 100%; mask: radial-gradient(circle 7px at 50% 0, transparent 98%, #000) 0 0 / 18px 100%; }
